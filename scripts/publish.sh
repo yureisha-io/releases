@@ -1,9 +1,8 @@
 #!/bin/bash
 # publish.sh -- publish a direct-download release of Yureisha from a LOCAL, already signed, notarized and stapled DMG.
 #
-# This replaces the removed GitHub Actions workflows publish.yml and appcast.yml. There is no CI on GitHub
-# (.claude/rules/no-github-ci.md): run this in a native Darwin arm64 k3sm pod, or on the Mac through the yurei build
-# queue. It never builds or signs the app. The app repo (yureisha-io/yureisha) owns that half.
+# This replaces the removed GitHub Actions workflows publish.yml and appcast.yml. There is no CI on GitHub:
+# run this locally on Darwin arm64. It never builds or signs the app. The private app repository owns that half.
 #
 #   scripts/publish.sh --dmg path/to/Yureisha.dmg --version 1.2.3 --build 45            # draft release (default)
 #   scripts/publish.sh --dmg path/to/Yureisha.dmg --version 1.2.3 --build 45 --publish  # published + appcast PR
@@ -35,7 +34,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-test "$(uname -s)" = Darwin && test "$(uname -m)" = arm64 || die "must run on Darwin arm64 (a native k3sm pod or the Mac)"
+test "$(uname -s)" = Darwin && test "$(uname -m)" = arm64 || die "must run on Darwin arm64 (run it locally on a Mac)"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || die "bad --version '$VERSION'"
 TAG="v$VERSION"
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
