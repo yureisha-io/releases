@@ -38,7 +38,6 @@ xcrun stapler validate Yureisha.dmg            # "The validate action worked!"
 | `docs/release-notes-template.md` | The template each release's notes start from. |
 | `docs/publishing.md` | How a release gets from the app repo to here, the secrets it needs and the open decisions. |
 | `scripts/publish.sh` | Verifies a signed, notarized DMG, creates the GitHub Release and opens the `appcast.xml` PR. Runs locally on Darwin arm64; there is no CI on GitHub. |
-| `AGENTS.md` | The containers-only and no-CI-on-GitHub rules. |
 | `scripts/appcast.py` | Inserts a release into `appcast.xml` (Python standard library only). |
 
 Security reports: see [SECURITY.md](https://github.com/yureisha-io/.github/blob/main/SECURITY.md).
