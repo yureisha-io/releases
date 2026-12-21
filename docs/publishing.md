@@ -3,23 +3,21 @@
 > **Draft pipeline.** Nothing below has run yet. Before the first release the operator settles the app repo's
 > local build-and-sign path and makes the decisions listed at the end.
 
-Yureisha is planned to ship two ways (operator decision, 2026-11-14; nothing has shipped yet): a **Mac App Store** build, which would update through the App
+Yureisha is planned to ship two ways (decided 2026-11-14; nothing has shipped yet): a **Mac App Store** build, which would update through the App
 Store, and a **direct download** (Developer ID signed, notarized and stapled DMG) to be linked from
 yureisha.io/download once the site is live. This repo is the public home of the direct download.
 Everything is **Apple silicon (arm64) only**.
 
-**No CI on GitHub** (operator, 2026-11-16: "ci in github* nothing should ever be there in any project"; "we should be
-running ci locally, using yureisha"). There are no GitHub Actions workflows here and Actions is disabled. Every step
-runs locally on Darwin arm64: in a native k3sm pod or through the yurei build queue. The old draft workflows
-(`publish.yml`, `appcast.yml` and the app-repo template `docs/source-repo-workflow.yml`) were removed. Git history has
-them at commit `a553449`.
+**No CI on GitHub.** There are no GitHub Actions workflows here and Actions is disabled. Every step runs locally on
+Darwin arm64. The old draft workflows (`publish.yml`, `appcast.yml` and the app-repo template
+`docs/source-repo-workflow.yml`) were removed. Git history has them at commit `a553449`.
 
 ## Flow
 
 ```
-yureisha-io/yureisha (private)                      yureisha-io/releases (public)
+app repository (private)                            yureisha-io/releases (public)
 ──────────────────────────────                      ─────────────────────────────
-local release (yurei build queue, Darwin arm64)
+local release (Darwin arm64)
   build Yureisha.app, ARCHS=arm64
   sign: Developer ID Application, hardened runtime
   notarize app (notarytool) ─▶ staple
@@ -46,8 +44,8 @@ scripts/publish.sh --appcast-only --version 1.2.3 ─▶ re-checks the DMG, open
 
 ## Set-up checklist (operator)
 
-1. **App repo build-and-sign path.** The build → sign → notarize → staple half belongs to `yureisha-io/yureisha` and
-   runs locally through the yurei build queue (never a hosted runner). It needs the Developer ID Application
+1. **App repo build-and-sign path.** The build → sign → notarize → staple half belongs to the private app repository
+   and runs locally (never on a hosted runner). It needs the Developer ID Application
    certificate and a notarytool profile on the Mac or session host that runs it. That is a credential decision for
    the operator.
 2. **Environment for `scripts/publish.sh`** (values are never stored in this repo):
